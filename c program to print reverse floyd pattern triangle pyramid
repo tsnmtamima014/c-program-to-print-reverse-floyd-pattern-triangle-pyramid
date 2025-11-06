@@ -1,0 +1,26 @@
+#include<stdio.h>
+void printReverseFloydTriangle(int rows) {
+    int total_numbers = rows * (rows + 1) / 2;
+    int number = total_numbers;
+    for (int i = rows; i >= 1; i--) {
+        int start_number = number - i + 1; 
+        for (int j = 1; j <= i; j++) {
+            printf("%3d", start_number);
+            start_number++;
+        }
+        number = number - i; 
+        printf("\n");
+    }
+}
+
+int main() {
+    int rows;
+printf("Reverse Floyd's Triangle er jonno koto gulo row proyojon? (Shongkha din): ");
+if (scanf("%d", &rows) != 1 || rows < 1) {
+        printf("Invalid input. Please enter a positive integer.\n");
+        return 1;
+    }
+printf("\n--- Reverse Floyd's Triangle ---\n");
+    printReverseFloydTriangle(rows);
+    return 0;
+}
